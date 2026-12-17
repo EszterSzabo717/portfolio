@@ -220,3 +220,31 @@ h1 { max-width: 580px; margin: 18px 0 13px; color: var(--navy); font-size: clamp
   .contact { align-items: flex-start; flex-direction: column; padding: 27px 24px; }
   .site-footer { flex-direction: column; gap: 8px; }
 }
+/* ===== Hero mobilnézet javítása ===== */
+
+.tech-list:empty { display: none; }
+
+@media (max-width: 560px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 35px; padding-bottom: 30px; min-height: auto; }
+  .hero-copy { width: 100%; min-width: 0; }
+  .hero-copy h1 { font-size: clamp(32px, 8vw, 40px); }
+  .hero-lead { font-size: 16px; }
+  .hero-description { font-size: 13px; }
+  .primary-button { margin-top: 20px; }
+  .hero-visual { width: 100%; min-width: 0; min-height: 390px; margin-top: 5px; }
+  .visual-card { width: 100%; max-width: 390px; }
+  .visual-window { min-height: 190px; }
+  .window-content { min-width: 0; padding: 14px 9px; }
+  .dashboard-stats { gap: 4px; }
+  .stat-box { min-width: 0; padding: 8px 4px; gap: 4px; }
+  .stat-box small { font-size: 6px; }
+  .stat-box strong { font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; }
+  .dashboard-status { font-size: 7px; }
+  .floating-tag { padding: 6px 8px; font-size: 9px; gap: 5px; }
+  .floating-tag span { width: 18px; height: 18px; font-size: 8px; }
+  .tag-python { top: auto; bottom: 85px; left: 0; }
+  .tag-vba { top: auto; bottom: 40px; left: 5px; }
+  .tag-powerbi { top: auto; bottom: 85px; left: auto; right: 0; }
+  .tag-js { top: auto; bottom: 40px; left: auto; right: 5px; }
+  .visual-caption { margin-top: 10px; font-size: 10px; }
+}
