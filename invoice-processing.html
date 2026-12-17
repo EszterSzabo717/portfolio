@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Python invoice processing application with PDF data extraction, SQLite storage and CSV export.">
+  <title>Számlafeldolgozó alkalmazás | Portfólió</title>
+
+  <style>
+    :root {
+      --ink: #17243a;
+      --muted: #64748b;
+      --accent: #4776a8;
+      --accent-dark: #315b87;
+      --soft: #eef4f9;
+      --line: #e2e8f0;
+      --paper: #ffffff;
+      --page: #f7f9fc;
+      --radius: 18px;
+      --shadow: 0 14px 40px rgba(27, 48, 75, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 0;
+    }
+
+    .back {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .94rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .back:hover { color: var(--accent-dark); }
+
+    .language {
+      display: flex;
+      gap: 5px;
+      padding: 4px;
+      background: #eaf0f6;
+      border-radius: 999px;
+    }
+
+    .language button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: .82rem;
+    }
+
+    .language button.active {
+      background: white;
+      color: var(--ink);
+      box-shadow: 0 2px 8px #17243a12;
+    }
+
+    .hero {
+      margin: 12px 0 28px;
+      padding: 21px 28px;
+      border-radius: 16px;
+      color: white;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(120deg, #1d3552 0%, #315d85 58%, #6f91ad 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      right: -70px;
+      top: -110px;
+      border: 1px solid #ffffff30;
+      box-shadow: 0 0 0 22px #ffffff0b, 0 0 0 48px #ffffff09;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .58rem;
+      font-weight: 700;
+      color: #d7e7f5;
+      margin: 0 0 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 2.3vw, 1.8rem);
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      max-width: 760px;
+      margin: 0 0 9px;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+      color: #e7eff7;
+      font-size: .78rem;
+      margin: 0;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      border: 1px solid #ffffff45;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: .65rem;
+      color: #f4f8fc;
+    }
+
+    section { margin: 0 0 62px; }
+    .section-head { margin-bottom: 22px; }
+
+    .kicker {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: .73rem;
+      font-weight: 800;
+      margin: 0 0 7px;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -.025em;
+      margin: 0 0 10px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 25px;
+      box-shadow: 0 6px 24px rgba(27,48,75,.035);
+    }
+
+    .panel h3 { margin: 0 0 9px; font-size: 1.05rem; }
+    .panel p { color: var(--muted); margin: 0; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .step {
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 16px;
+      min-height: 112px;
+    }
+
+    .step b {
+      display: block;
+      color: var(--accent-dark);
+      font-size: .78rem;
+      margin-bottom: 7px;
+    }
+
+    .step span {
+      font-size: .9rem;
+      font-weight: 650;
+      line-height: 1.35;
+      display: block;
+    }
+
+    .shot {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin: 0;
+      min-width: 0;
+    }
+
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 620px;
+      object-fit: contain;
+      background: #edf1f5;
+    }
+
+    .shot figcaption { padding: 18px 22px 20px; }
+
+    .shot figcaption strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .shot figcaption span {
+      display: block;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .shot-number {
+      color: var(--accent);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    /* Mappastruktúra + főképernyő */
+
+    .main-gallery {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .main-gallery .shot:first-child img {
+      max-height: 180px;
+      width: 100%;
+      object-fit: contain;
+    }
+
+    .main-gallery .shot:last-child img {
+      max-height: 440px;
+    }
+
+    /* PDF-előnézet */
+
+    .pdf-gallery .shot img {
+      max-height: 680px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    .tech {
+      background: var(--soft);
+      color: var(--accent-dark);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: .85rem;
+      font-weight: 650;
+    }
+
+    .note {
+      border-left: 3px solid #9bb6cf;
+      padding: 13px 17px;
+      color: var(--muted);
+      background: #f0f5f9;
+      border-radius: 0 12px 12px 0;
+      font-size: .9rem;
+      margin-top: 18px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 38px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    @media (max-width: 720px) {
+      .overview-grid, .two-col { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+
+      .hero {
+        margin-top: 12px;
+        padding: 18px 20px;
+      }
+
+      .main-gallery { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 460px) {
+      .wrap { width: min(100% - 26px, 1080px); }
+      .topbar { padding: 16px 0; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .step { padding: 12px; min-height: 100px; }
+      .panel { padding: 19px; }
+      .shot figcaption { padding: 15px 16px 17px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header class="topbar">
+      <a class="back" href="index.html">
+        <span aria-hidden="true">←</span>
+        <span data-en="Back to portfolio" data-hu="Vissza a portfólióhoz">Vissza a portfólióhoz</span>
+      </a>
+
+      <div class="language" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- HERO -->
+
+      <section class="hero">
+        <p class="eyebrow"
+           data-en="Python · Invoice processing · Automation"
+           data-hu="Python · Számlafeldolgozás · Automatizálás">
+          Python · Számlafeldolgozás · Automatizálás
+        </p>
+
+        <h1
+          data-en="Invoice Processing Application"
+          data-hu="Számlafeldolgozó alkalmazás">
+          Számlafeldolgozó alkalmazás
+        </h1>
+
+        <p class="hero-copy"
+           data-en="A desktop application that extracts key information from incoming invoice PDFs, stores the data in a database, and supports manual review and export."
+           data-hu="Asztali alkalmazás, amely adatokat nyer ki a beérkező számlák PDF-fájljaiból, adatbázisban tárolja azokat, és támogatja az adatok ellenőrzését, javítását és exportálását.">
+          Asztali alkalmazás, amely adatokat nyer ki a beérkező számlák PDF-fájljaiból, adatbázisban tárolja azokat, és támogatja az adatok ellenőrzését, javítását és exportálását.
+        </p>
+
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Tkinter</span>
+          <span class="chip">ttkbootstrap</span>
+          <span class="chip">SQLite</span>
+          <span class="chip">PyMuPDF</span>
+          <span class="chip">Tesseract OCR</span>
+        </div>
+      </section>
+
+      <!-- OVERVIEW -->
+
+      <section>
+        <div class="section-head">
+          <p class="kicker" data-en="01 / Overview" data-hu="01 / Áttekintés">01 / Áttekintés</p>
+
+          <h2
+            data-en="From invoice PDFs to structured data"
+            data-hu="A PDF-számláktól a strukturált adatokig">
+            A PDF-számláktól a strukturált adatokig
+          </h2>
+
+          <p class="section-intro"
+             data-en="The application simplifies the processing of incoming invoices by extracting important details, storing them centrally, and providing an interface for checking and correcting the results."
+             data-hu="Az alkalmazás egyszerűsíti a beérkező számlák feldolgozását: kinyeri a fontos adatokat, központilag tárolja őket, és felületet biztosít az eredmények ellenőrzéséhez és javításához.">
+            Az alkalmazás egyszerűsíti a beérkező számlák feldolgozását: kinyeri a fontos adatokat, központilag tárolja őket, és felületet biztosít az eredmények ellenőrzéséhez és javításához.
+          </p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="panel">
+            <h3 data-en="The challenge" data-hu="A feladat">A feladat</h3>
+            <p
+              data-en="Incoming invoices arrive as PDF files. Their key details need to be collected in a consistent format, checked for accuracy, and made available for further processing."
+              data-hu="A beérkező számlák PDF-fájlok formájában érkeznek. A fontos adatokat egységes formában kell összegyűjteni, ellenőrizni, majd további feldolgozásra előkészíteni.">
+              A beérkező számlák PDF-fájlok formájában érkeznek. A fontos adatokat egységes formában kell összegyűjteni, ellenőrizni, majd további feldolgozásra előkészíteni.
+            </p>
+          </article>
+
+          <article class="panel">
+            <h3 data-en="The solution" data-hu="A megoldás">A megoldás</h3>
+            <p
+              data-en="The application extracts invoice data, saves it in an SQLite database, and lets the user review and edit the results before marking an invoice as verified."
+              data-hu="Az alkalmazás kinyeri a számlaadatokat, SQLite-adatbázisban tárolja őket, majd lehetővé teszi az eredmények ellenőrzését és módosítását a számla jóváhagyása előtt.">
+              Az alkalmazás kinyeri a számlaadatokat, SQLite-adatbázisban tárolja őket, majd lehetővé teszi az eredmények ellenőrzését és módosítását a számla jóváhagyása előtt.
+            </p>
+          </article>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <b>01</b>
+            <span data-en="Import incoming PDF files" data-hu="Beérkező PDF-fájlok beolvasása">Beérkező PDF-fájlok beolvasása</span>
+          </div>
+          <div class="step">
+            <b>02</b>
+            <span data-en="Extract invoice details" data-hu="Számlaadatok kinyerése">Számlaadatok kinyerése</span>
+          </div>
+          <div class="step">
+            <b>03</b>
+            <span data-en="Review and correct data" data-hu="Adatok ellenőrzése és javítása">Adatok ellenőrzése és javítása</span>
+          </div>
+          <div class="step">
+            <b>04</b>
+            <span data-en="Verify and export" data-hu="Jóváhagyás és exportálás">Jóváhagyás és exportálás</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- APPLICATION SCREENSHOTS -->
+
+      <section>
+        <div class="section-head">
+          <p class="kicker" data-en="02 / Application" data-hu="02 / Az alkalmazás">02 / Az alkalmazás</p>
+
+          <h2
+            data-en="A simple and organized workflow"
+            data-hu="Egyszerű és átlátható munkafolyamat">
+            Egyszerű és átlátható munkafolyamat
+          </h2>
+
+          <p class="section-intro"
+             data-en="The application separates incoming files from processed invoices and provides a central interface for managing the extracted information."
+             data-hu="Az alkalmazás elkülöníti a feldolgozásra váró és a már beolvasott fájlokat, valamint központi felületet biztosít a kinyert adatok kezeléséhez.">
+            Az alkalmazás elkülöníti a feldolgozásra váró és a már beolvasott fájlokat, valamint központi felületet biztosít a kinyert adatok kezeléséhez.
+          </p>
+        </div>
+
+        <div class="main-gallery">
+
+          <figure class="shot">
+            <img
+              data-hu-src="img/szamlafeldolgozo00hu.png"
+              data-en-src="img/szamlafeldolgozo00en.png"
+              src="img/szamlafeldolgozo00hu.png"
+              data-hu-alt="A számlák feldolgozásához használt mappastruktúra"
+              data-en-alt="Folder structure used for invoice processing"
+              alt="A számlák feldolgozásához használt mappastruktúra"
+              loading="lazy">
+
+            <figcaption>
+              <div class="shot-number"></div>
+              <strong
+                data-en="Folder structure"
+                data-hu="Mappastruktúra">
+                Mappastruktúra
+              </strong>
+              <span
+                data-en="Separate folders keep incoming and processed PDF invoices organized."
+                data-hu="A külön mappák elkülönítik a feldolgozásra váró és a már beolvasott PDF-számlákat.">
+                A külön mappák elkülönítik a feldolgozásra váró és a már beolvasott PDF-számlákat.
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot">
+            <img
+              data-hu-src="img/szamlafeldolgozo01hu.png"
+              data-en-src="img/szamlafeldolgozo01en.png"
+              src="img/szamlafeldolgozo01hu.png"
+              data-hu-alt="A számlafeldolgozó alkalmazás kezdőképernyője"
+              data-en-alt="Main screen of the invoice processing application"
+              alt="A számlafeldolgozó alkalmazás kezdőképernyője"
+              loading="lazy">
+
+            <figcaption>
+              <div class="shot-number">SCREEN 01</div>
+              <strong
+                data-en="Application dashboard"
+                data-hu="Az alkalmazás kezdőképernyője">
+                Az alkalmazás kezdőképernyője
+              </strong>
+              <span
+                data-en="The main interface provides access to invoice processing and the stored invoice list."
+                data-hu="A főképernyőről indítható az új számlák beolvasása, és itt érhető el a tárolt számlák listája.">
+                A főképernyőről indítható az új számlák beolvasása, és itt érhető el a tárolt számlák listája.
+              </span>
+            </figcaption>
+          </figure>
+
+        </div>
+      </section>
+
+      <!-- PDF PREVIEW -->
+
+      <section>
+        <div class="section-head">
+          <p class="kicker" data-en="03 / PDF preview" data-hu="03 / PDF-előnézet">03 / PDF-előnézet</p>
+
+          <h2
+            data-en="Review invoice data alongside the original PDF"
+            data-hu="Számlaadatok ellenőrzése az eredeti PDF mellett">
+            Számlaadatok ellenőrzése az eredeti PDF mellett
+          </h2>
+
+          <p class="section-intro"
+             data-en="The selected invoice opens in a separate window. The PDF remains readable and its text can be selected and copied, making it easier to compare the extracted information with the original document."
+             data-hu="A kiválasztott számla külön ablakban nyílik meg. A PDF olvasható marad, a szöveg kurzorral kijelölhető és másolható, így könnyebb összevetni a kinyert adatokat az eredeti dokumentummal.">
+            A kiválasztott számla külön ablakban nyílik meg. A PDF olvasható marad, a szöveg kurzorral kijelölhető és másolható, így könnyebb összevetni a kinyert adatokat az eredeti dokumentummal.
+          </p>
+        </div>
+
+        <div class="pdf-gallery">
+          <figure class="shot">
+            <img
+              data-hu-src="img/szamlafeldolgozo02hu.png"
+              data-en-src="img/szamlafeldolgozo02en.png"
+              src="img/szamlafeldolgozo02hu.png"
+              data-hu-alt="Megnyitott számla PDF-előnézete az alkalmazásban"
+              data-en-alt="An invoice PDF opened in the application"
+              alt="Megnyitott számla PDF-előnézete az alkalmazásban"
+              loading="lazy">
+
+            <figcaption>
+              <div class="shot-number">SCREEN 02</div>
+              <strong
+                data-en="Invoice PDF preview"
+                data-hu="Számla PDF-előnézete">
+                Számla PDF-előnézete
+              </strong>
+              <span
+                data-en="The original document can be viewed, selected and copied from directly within the application."
+                data-hu="Az eredeti dokumentum közvetlenül az alkalmazásban tekinthető meg, szövege kijelölhető és másolható.">
+                Az eredeti dokumentum közvetlenül az alkalmazásban tekinthető meg, szövege kijelölhető és másolható.
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- IMPLEMENTATION -->
+
+      <section>
+        <div class="section-head">
+          <p class="kicker" data-en="04 / Implementation" data-hu="04 / Megvalósítás">04 / Megvalósítás</p>
+
+          <h2
+            data-en="Tools &amp; functionality"
+            data-hu="Eszközök és funkciók">
+            Eszközök és funkciók
+          </h2>
+        </div>
+
+        <div class="two-col">
+          <article class="panel">
+            <h3 data-en="Technologies" data-hu="Felhasznált technológiák">Felhasznált technológiák</h3>
+
+            <p
+              data-en="Python handles the processing logic and user interface, while SQLite stores the extracted invoice information."
+              data-hu="A Python kezeli a feldolgozási logikát és a felhasználói felületet, az SQLite pedig a kinyert számlaadatok tárolását biztosítja.">
+              A Python kezeli a feldolgozási logikát és a felhasználói felületet, az SQLite pedig a kinyert számlaadatok tárolását biztosítja.
+            </p>
+
+            <div class="tech-list">
+              <span class="tech">Python</span>
+              <span class="tech">Tkinter</span>
+              <span class="tech">ttkbootstrap</span>
+              <span class="tech">SQLite</span>
+              <span class="tech">PyMuPDF</span>
+              <span class="tech">Tesseract OCR</span>
+              <span class="tech">Pandas</span>
+            </div>
+          </article>
+
+          <article class="panel">
+            <h3 data-en="Key functionality" data-hu="Főbb funkciók">Főbb funkciók</h3>
+
+            <p
+              data-en="PDF import, text extraction with OCR fallback, invoice data storage, editable fields, verification status, and CSV export of verified invoices."
+              data-hu="PDF-ek beolvasása, szövegkinyerés szükség esetén OCR-rel, számlaadatok tárolása, szerkeszthető adatmezők, ellenőrzési státusz és a jóváhagyott számlák CSV-exportja.">
+              PDF-ek beolvasása, szövegkinyerés szükség esetén OCR-rel, számlaadatok tárolása, szerkeszthető adatmezők, ellenőrzési státusz és a jóváhagyott számlák CSV-exportja.
+            </p>
+          </article>
+        </div>
+
+        <p class="note"
+           data-en="The application is a standalone portfolio project. The invoice data and documents used for demonstration are illustrative."
+           data-hu="Az alkalmazás önálló portfólióprojekt. A bemutatóban használt számlaadatok és dokumentumok szemléltető jellegűek.">
+          Az alkalmazás önálló portfólióprojekt. A bemutatóban használt számlaadatok és dokumentumok szemléltető jellegűek.
+        </p>
+      </section>
+
+    </main>
+
+    <footer>
+      <a class="back" href="index.html">
+        <span aria-hidden="true">←</span>
+        <span data-en="Back to portfolio" data-hu="Vissza a portfólióhoz">Vissza a portfólióhoz</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    const languageButtons = document.querySelectorAll("[data-lang]");
+    const translatable = document.querySelectorAll("[data-en][data-hu]");
+    const translatableImages = document.querySelectorAll("[data-en-src][data-hu-src]");
+
+    function setLanguage(language) {
+      localStorage.setItem("preferredLanguage", language);
+
+      document.documentElement.lang = language;
+
+      translatable.forEach((element) => {
+        element.innerHTML = element.dataset[language];
+      });
+
+      translatableImages.forEach((image) => {
+        const newSrc = image.getAttribute(`data-${language}-src`);
+        const newAlt = image.getAttribute(`data-${language}-alt`);
+
+        if (newSrc) image.src = newSrc;
+        if (newAlt) image.alt = newAlt;
+      });
+
+      languageButtons.forEach((button) => {
+        const active = button.dataset.lang === language;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+
+      document.title = language === "hu"
+        ? "Számlafeldolgozó alkalmazás | Portfólió"
+        : "Invoice Processing Application | Portfolio";
+    }
+
+    languageButtons.forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    });
+
+    const savedLanguage = localStorage.getItem("preferredLanguage") || "hu";
+    setLanguage(savedLanguage);
+  </script>
+
+</body>
+</html>

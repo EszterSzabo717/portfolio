@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Power BI reports and business data visualizations.">
+  <title>Adatvizualizáció és üzleti riportok | Portfólió</title>
+
+  <style>
+    :root {
+      --ink: #17243a;
+      --muted: #64748b;
+      --accent: #4776a8;
+      --accent-dark: #315b87;
+      --soft: #eef4f9;
+      --line: #e2e8f0;
+      --paper: #ffffff;
+      --page: #f7f9fc;
+      --radius: 18px;
+      --shadow: 0 14px 40px rgba(27, 48, 75, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 0;
+    }
+
+    .back {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .94rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .back:hover {
+      color: var(--accent-dark);
+    }
+
+    .language {
+      display: flex;
+      gap: 5px;
+      padding: 4px;
+      background: #eaf0f6;
+      border-radius: 999px;
+    }
+
+    .language button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: .82rem;
+    }
+
+    .language button.active {
+      background: white;
+      color: var(--ink);
+      box-shadow: 0 2px 8px #17243a12;
+    }
+
+    .hero {
+      margin: 12px 0 38px;
+      padding: 28px 32px;
+      border-radius: 16px;
+      color: white;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(
+        120deg,
+        #1d3552 0%,
+        #315d85 58%,
+        #6f91ad 100%
+      );
+      box-shadow: var(--shadow);
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      right: -70px;
+      top: -110px;
+      border: 1px solid #ffffff30;
+      box-shadow: 0 0 0 22px #ffffff0b,
+        0 0 0 48px #ffffff09;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .65rem;
+      font-weight: 700;
+      color: #d7e7f5;
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -.035em;
+      max-width: 760px;
+      margin: 0 0 12px;
+    }
+
+    .hero-copy {
+      max-width: 780px;
+      color: #e7eff7;
+      font-size: .95rem;
+      margin: 0;
+    }
+
+    section {
+      margin: 0 0 62px;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .kicker {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: .73rem;
+      font-weight: 800;
+      margin: 0 0 7px;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -.025em;
+      margin: 0 0 10px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .report-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(27, 48, 75, .035);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .report-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .report-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+      background: var(--soft);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .report-content {
+      padding: 19px 21px 22px;
+    }
+
+    .report-content h3 {
+      margin: 0 0 7px;
+      font-size: 1.05rem;
+    }
+
+    .report-content p {
+      color: var(--muted);
+      margin: 0;
+      font-size: .92rem;
+    }
+
+    .notice {
+      margin-top: 30px;
+      padding: 17px 20px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 38px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 720px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        margin-top: 12px;
+        padding: 22px 24px;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .wrap {
+        width: min(100% - 26px, 1080px);
+      }
+
+      .topbar {
+        padding: 16px 0;
+      }
+
+      .hero {
+        padding: 20px;
+      }
+
+      .report-content {
+        padding: 16px 17px 19px;
+      }
+
+      .footer-content {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header class="topbar">
+      <a class="back" href="index.html">
+        <span aria-hidden="true">←</span>
+        <span data-en="Back to portfolio" data-hu="Vissza a portfólióhoz">
+          Vissza a portfólióhoz
+        </span>
+      </a>
+
+      <div class="language" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="hu">HU</button>
+      </div>
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <p class="eyebrow"
+           data-en="Data visualization"
+           data-hu="Adatvizualizáció">
+          Adatvizualizáció
+        </p>
+
+        <h1
+          data-en="Data Visualization and Business Reporting"
+          data-hu="Adatvizualizáció és üzleti riportok">
+          Adatvizualizáció és üzleti riportok
+        </h1>
+
+        <p class="hero-copy"
+           data-en="Power BI reports created to analyze and visualize data from different business areas. The goal is to present information clearly, reveal connections and make decision-supporting insights easily accessible. Interactive visualizations, filters and summary views help users interpret the data."
+           data-hu="Különböző üzleti területek adatainak elemzésére és vizualizálására készített Power BI riportok. A cél az adatok áttekinthető bemutatása, az összefüggések feltárása és a döntéshozatalt támogató információk könnyű elérhetősége. A riportok interaktív vizualizációkkal, szűrőkkel és összesítő nézetekkel segítik az adatok értelmezését.">
+          Különböző üzleti területek adatainak elemzésére és vizualizálására
+          készített Power BI riportok. A cél az adatok áttekinthető bemutatása,
+          az összefüggések feltárása és a döntéshozatalt támogató információk
+          könnyű elérhetősége. A riportok interaktív vizualizációkkal,
+          szűrőkkel és összesítő nézetekkel segítik az adatok értelmezését.
+        </p>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <p class="kicker"
+             data-en="Selected reports"
+             data-hu="Bemutatott riportok">
+            Bemutatott riportok
+          </p>
+
+          <h2
+            data-en="Business data in a visual format"
+            data-hu="Üzleti adatok vizuális formában">
+            Üzleti adatok vizuális formában
+          </h2>
+        </div>
+
+        <div class="gallery-grid">
+
+          <article class="report-card">
+            <img src="img/PBI_countriesALL1.png"
+                 alt="Országok összehasonlítása Power BI riport">
+            <div class="report-content">
+              <h3 data-en="Country comparison"
+                  data-hu="Országok összehasonlítása">
+                Országok összehasonlítása
+              </h3>
+              <p data-en="Visual overview of country data."
+                 data-hu="Országadatok vizuális áttekintése.">
+                Országadatok vizuális áttekintése.
+              </p>
+            </div>
+          </article>
+
+          <article class="report-card">
+            <img src="img/PBI_countriesALL2.png"
+                 alt="Országadatok elemzése Power BI riport">
+            <div class="report-content">
+              <h3 data-en="Country data analysis"
+                  data-hu="Országadatok elemzése">
+                Országadatok elemzése
+              </h3>
+              <p data-en="Comparison of data and indicators."
+                 data-hu="Adatok és mutatók összehasonlítása.">
+                Adatok és mutatók összehasonlítása.
+              </p>
+            </div>
+          </article>
+
+          <article class="report-card">
+            <img src="img/PBI_financial.png"
+                 alt="Pénzügyi Power BI riport">
+            <div class="report-content">
+              <h3 data-en="Financial report"
+                  data-hu="Pénzügyi riport">
+                Pénzügyi riport
+              </h3>
+              <p data-en="Overview of financial data and business indicators."
+                 data-hu="Pénzügyi adatok és üzleti mutatók áttekintése.">
+                Pénzügyi adatok és üzleti mutatók áttekintése.
+              </p>
+            </div>
+          </article>
+
+          <article class="report-card">
+            <img src="img/PBI_employee1.png"
+                 alt="Dolgozói adatok Power BI riport">
+            <div class="report-content">
+              <h3 data-en="Employee data"
+                  data-hu="Dolgozói adatok">
+                Dolgozói adatok
+              </h3>
+              <p data-en="Visual presentation of workforce data."
+                 data-hu="Munkaerő-adatok vizuális bemutatása.">
+                Munkaerő-adatok vizuális bemutatása.
+              </p>
+            </div>
+          </article>
+
+          <article class="report-card">
+            <img src="img/PBI_employee2.png"
+                 alt="Dolgozói elemzések Power BI riport">
+            <div class="report-content">
+              <h3 data-en="Employee analytics"
+                  data-hu="Dolgozói elemzések">
+                Dolgozói elemzések
+              </h3>
+              <p data-en="Analysis of HR data and related indicators."
+                 data-hu="HR-adatok és kapcsolódó mutatók elemzése.">
+                HR-adatok és kapcsolódó mutatók elemzése.
+              </p>
+            </div>
+          </article>
+
+          <article class="report-card">
+            <img src="img/PBI_biztosito.png"
+                 alt="Biztosítási Power BI riport">
+            <div class="report-content">
+              <h3 data-en="Insurance report"
+                  data-hu="Biztosítási riport">
+                Biztosítási riport
+              </h3>
+              <p data-en="Overview of insurance types and expiry dates."
+                 data-hu="Biztosítási típusok és lejárati adatok áttekintése.">
+                Biztosítási típusok és lejárati adatok áttekintése.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="notice"
+             data-en="The personal details shown in the reports are illustrative test data and do not belong to real individuals."
+             data-hu="A bemutatott riportokban szereplő személyes adatok szemléltető tesztadatok, nem valós személyekhez tartoznak.">
+          A bemutatott riportokban szereplő személyes adatok szemléltető
+          tesztadatok, nem valós személyekhez tartoznak.
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <a class="back" href="index.html">
+          <span aria-hidden="true">←</span>
+          <span data-en="Back to portfolio"
+                data-hu="Vissza a portfólióhoz">
+            Vissza a portfólióhoz
+          </span>
+        </a>
+
+        <span>© <span id="year"></span> Portfolio</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const languageButtons = document.querySelectorAll("[data-lang]");
+    const translatable = document.querySelectorAll("[data-en][data-hu]");
+
+    function setLanguage(language) {
+      localStorage.setItem("preferredLanguage", language);
+      document.documentElement.lang = language;
+
+      translatable.forEach((element) => {
+        element.textContent = element.dataset[language];
+      });
+
+      languageButtons.forEach((button) => {
+        const active = button.dataset.lang === language;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+
+      document.title = language === "hu"
+        ? "Adatvizualizáció és üzleti riportok | Portfólió"
+        : "Data Visualization and Business Reporting | Portfolio";
+    }
+
+    languageButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        setLanguage(button.dataset.lang);
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    const savedLanguage =
+      localStorage.getItem("preferredLanguage") || "hu";
+
+    setLanguage(savedLanguage);
+  </script>
+
+</body>
+</html>

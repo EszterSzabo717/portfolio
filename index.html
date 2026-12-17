@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Üzleti folyamatok automatizálása, adatfeldolgozás és egyedi alkalmazások fejlesztése.">
+  <title>Portfólió | Business Process Automation</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Portfólió – főoldal">
+      <span class="brand-mark">P</span>
+      <span>Portfolio</span>
+    </a>
+    <nav class="main-nav" aria-label="Fő navigáció">
+      <a href="#home" data-i18n="navHome">Főoldal</a>
+      <a href="#projects" data-i18n="navProjects">Projektjeim</a>
+      <a href="#about" data-i18n="navAbout">Rólam</a>
+      <a href="#contact" data-i18n="navContact">Kapcsolat</a>
+    </nav>
+    <div class="language-switch" aria-label="Nyelvválasztás">
+      <button type="button" class="lang-button active" data-lang="hu" aria-pressed="true">HU</button>
+      <button type="button" class="lang-button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="eyebrow">Business Process Automation</span>
+        <h1 data-i18n="heroTitle">Ötletekből működő megoldások.</h1>
+        <p class="hero-lead" data-i18n="heroLead">Üzleti folyamatok automatizálása, adatfeldolgozás és egyedi alkalmazások fejlesztése.</p>
+        <p class="hero-description" data-i18n="heroDescription">Szeretem megérteni, hogyan működnek a folyamatok, megtalálni a fejlesztési lehetőségeket, és olyan technikai megoldásokat készíteni, amelyek valódi problémákra adnak választ.</p>
+        <a class="primary-button" href="#projects" data-i18n="heroButton">Projektjeim megtekintése <span aria-hidden="true">→</span></a>
+        <div class="tech-list" aria-label="Technológiák">
+      <!--    <span>Python</span><span>VBA</span><span>Power BI</span><span>Apps Script</span><span>AppSheet</span>
+    -->    
+    </div>
+      </div>
+ 
+      <div class="hero-visual">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+
+        <div class="visual-card">
+          <div class="visual-card-top">
+            <span></span><span></span><span></span>
+            <small>BUSINESS DASHBOARD</small>
+          </div>
+
+          <div class="visual-window">
+            <div class="window-sidebar">
+              <i></i><i></i><i></i><i></i>
+            </div>
+
+            <div class="window-content">
+              <div class="dashboard-title">
+                <div>
+                  <div class="fake-heading"></div>
+                  <div class="fake-line"></div>
+                </div>
+                <span class="dashboard-status">● Live data</span>
+              </div>
+
+              <div class="dashboard-stats">
+                <div class="stat-box stat-green">
+                  <small>WORKFLOW</small>
+                  <strong>Optimized</strong>
+                  <span></span>
+                </div>
+                <div class="stat-box stat-blue">
+                  <small>DATA</small>
+                  <strong>Processed<br>Structured</strong>
+                  <span></span>
+                </div>
+                <div class="stat-box stat-purple">
+                  <small>REPORTS</small>
+                  <strong>Generated</strong>
+                  <span></span>
+                </div>
+            </div>
+
+              <div class="chart-label"></div>
+              <div class="fake-chart">
+                <b></b><b></b><b></b><b></b><b></b><b></b><b></b>
+              </div>
+
+              <div class="fake-bottom">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-tag tag-python"><span>Py</span> Python</div>
+        <div class="floating-tag tag-vba"><span>VBA</span> Excel VBA</div>
+        <div class="floating-tag tag-powerbi"><span>▥</span> Power BI</div>
+        <div class="floating-tag tag-js"><span>JS</span> JavaScript</div>
+       <!-- <div class="floating-tag tag-sql"><span>SQL</span> SQL</div>
+        <div class="floating-tag tag-apps"><span>G</span> Apps Script</div>
+        <div class="floating-tag tag-appsheet"><span>A</span> AppSheet</div>
+        -->
+
+        <p class="visual-caption" data-i18n="visualCaption">
+          Gyakorlati problémákra szabott digitális megoldások
+        </p>
+      </div>
+
+    </section>
+
+    <section class="projects section-wrap" id="projects">
+      <div class="section-heading">
+        <span class="eyebrow" data-i18n="projectsEyebrow">Selected work</span>
+        <h2 data-i18n="projectsTitle">Kiemelt projektjeim</h2>
+        <p data-i18n="projectsLead">Néhány példa arra, hogyan alakítom a felmerülő igényeket működő megoldásokká.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-card-content">
+            <h3 data-i18n="invoiceTitle">Számlafeldolgozó alkalmazás</h3>
+            <a href="invoice-processing.html" class="project-image-link">
+            <div class="project-image">
+                <img
+                  src="img/szamlafeldolgozo01hu.png"
+                  data-hu-src="img/szamlafeldolgozo01hu.png"
+                  data-en-src="img/szamlafeldolgozo01en.png"
+                  alt="Számlafeldolgozó alkalmazás"
+                >
+              </div>
+            </a>
+            <p class="project-techs">Python · Tkinter · SQLite · PyMuPDF</p>
+
+            <p data-i18n="invoiceText">
+              PDF-számlák adatainak automatikus kinyerése, ellenőrzése és adatbázisban történő tárolása.
+            </p>
+
+            <a href="invoice-processing.html" class="text-link" data-i18n="details">
+              Részletek <span>→</span>
+            </a>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-card-content">
+            <h3 data-i18n="productionTitle">
+              Termelési és árbevételi riport
+            </h3>
+            <a href="python-production-report.html" class="project-image-link">
+              <div class="project-image">
+                <img
+                  src="img/report_summary.png"
+                  data-hu-src="img/report_summary.png"
+                  data-en-src="img/report_summary.png"
+                  alt="Termelési és árbevételi riport"
+                >
+              </div>
+            </a>
+            <p class="project-techs">
+              Python · Pandas · OpenPyXL · Excel
+            </p>
+
+            <p data-i18n="productionText">
+              Adatok feldolgozása és összesítése automatizált riportok készítéséhez.
+            </p>
+
+            <a href="python-production-report.html" class="text-link" data-i18n="details">
+              Részletek <span>→</span>
+            </a>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-card-content">
+            <h3 data-i18n="biTitle">
+              Adatvizualizáció és üzleti riportok
+            </h3>
+            <a href="powerbi-reports.html" class="project-image-link">
+              <div class="project-image">
+                <img
+                  src="img/PBI_financial.png"
+                  data-hu-src="img/PBI_financial.png"
+                  data-en-src="img/PBI_employee2.png"
+                  alt="Power BI riport"
+                >
+              </div>
+            </a>
+            <p class="project-techs">
+              Power BI · Power Query
+            </p>
+
+            <p data-i18n="biText">
+              Adatokból készített áttekinthető vizualizációk és üzleti kimutatások.
+            </p>
+
+            <a href="powerbi-reports.html" class="text-link" data-i18n="details">
+              Részletek <span>→</span>
+            </a>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-card-content">
+            <h3 data-i18n="vbaTitle">
+              Excel VBA üzleti alkalmazás
+            </h3>
+            <a href="excel-vba-app.html" class="project-image-link">
+              <div class="project-image project-image-placeholder">
+                <span>Excel VBA</span>
+              </div>
+            </a>
+            <p class="project-techs">
+              Excel · VBA
+            </p>
+
+            <p data-i18n="vbaText">
+              Egyedi Excel-alapú megoldások munkafolyamatok támogatására,
+              adatkezelésre és ismétlődő feladatok automatizálására.
+            </p>
+
+            <a href="excel-vba-app.html" class="text-link" data-i18n="details">
+              Részletek<span>→</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="about section-wrap" id="about">
+      <div class="about-panel">
+        <div>
+          <span class="eyebrow" data-i18n="aboutEyebrow">About my approach</span>
+          <h2 data-i18n="aboutTitle">A technológia eszköz. A megoldás a cél.</h2>
+        </div>
+        <p data-i18n="aboutText">A munkámban az üzleti folyamatok megértése, a problémamegoldás és a technikai megvalósítás kapcsolódik össze. Szeretem megtalálni az egyszerűbb, átláthatóbb és hatékonyabb működés lehetőségét.</p>
+      </div>
+    </section>
+
+    <section class="contact section-wrap" id="contact">
+      <div>
+        <span class="eyebrow" data-i18n="contactEyebrow">Get in touch</span>
+        <h2 data-i18n="contactTitle">Van egy megoldandó feladatod?</h2>
+        <p data-i18n="contactText">Itt találod az elérhetőségeimet és szakmai profiljaimat.</p>
+      </div>
+      <div class="contact-links">
+        <a href="https://github.com/EszterSzabo717" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub – link">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/eszter-szabo-957b82149" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn – link">LinkedIn ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> Portfolio</span>
+    <span data-i18n="footer">Készült saját szakmai portfólióként.</span>
+  </footer>
+</body>
+</html>

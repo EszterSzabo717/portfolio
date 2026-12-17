@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A Python project that transforms production data and price lists into structured Excel revenue reports.">
+  <title>Production & Revenue Reporting | Portfolio</title>
+ 
+
+<style>
+  :root {
+    --ink: #17243a;
+    --muted: #64748b;
+    --accent: #4776a8;
+    --accent-dark: #315b87;
+    --soft: #eef4f9;
+    --line: #e2e8f0;
+    --paper: #ffffff;
+    --page: #f7f9fc;
+    --radius: 18px;
+    --shadow: 0 14px 40px rgba(27, 48, 75, .08);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--page);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.65;
+  }
+
+  a { color: inherit; }
+  .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 0;
+  }
+
+  .back {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: .94rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .back:hover { color: var(--accent-dark); }
+
+  .language {
+    display: flex;
+    gap: 5px;
+    padding: 4px;
+    background: #eaf0f6;
+    border-radius: 999px;
+  }
+
+  .language button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: .82rem;
+  }
+
+  .language button.active {
+    background: white;
+    color: var(--ink);
+    box-shadow: 0 2px 8px #17243a12;
+  }
+
+  /* Fejléc / Hero */
+
+  .hero {
+    margin: 12px 0 28px;
+    padding: 21px 28px;
+    border-radius: 16px;
+    color: white;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(120deg, #1d3552 0%, #315d85 58%, #6f91ad 100%);
+    box-shadow: var(--shadow);
+  }
+
+  .hero:after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    right: -70px;
+    top: -110px;
+    border: 1px solid #ffffff30;
+    box-shadow: 0 0 0 22px #ffffff0b, 0 0 0 48px #ffffff09;
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: .58rem;
+    font-weight: 700;
+    color: #d7e7f5;
+    margin: 0 0 6px;
+  }
+
+  h1 {
+    font-size: clamp(1.45rem, 2.3vw, 1.8rem);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    max-width: 760px;
+    margin: 0 0 9px;
+  }
+
+  .hero-copy {
+    max-width: 650px;
+    color: #e7eff7;
+    font-size: .78rem;
+    margin: 0;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .chip {
+    border: 1px solid #ffffff45;
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: .65rem;
+    color: #f4f8fc;
+  }
+
+  /* Szekciók */
+
+  section { margin: 0 0 62px; }
+  .section-head { margin-bottom: 22px; }
+
+  .kicker {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: .13em;
+    font-size: .73rem;
+    font-weight: 800;
+    margin: 0 0 7px;
+  }
+
+  h2 {
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+    line-height: 1.2;
+    letter-spacing: -.025em;
+    margin: 0 0 10px;
+  }
+
+  .section-intro {
+    color: var(--muted);
+    max-width: 760px;
+    margin: 0;
+  }
+
+  /* Áttekintés */
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 18px;
+  }
+
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: 0 6px 24px rgba(27,48,75,.035);
+  }
+
+  .panel h3 { margin: 0 0 9px; font-size: 1.05rem; }
+  .panel p { color: var(--muted); margin: 0; }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .step {
+    background: var(--soft);
+    border-radius: 14px;
+    padding: 16px;
+    min-height: 112px;
+  }
+
+  .step b {
+    display: block;
+    color: var(--accent-dark);
+    font-size: .78rem;
+    margin-bottom: 7px;
+  }
+
+  .step span {
+    font-size: .9rem;
+    font-weight: 650;
+    line-height: 1.35;
+    display: block;
+  }
+
+  /* Galériák */
+
+  .gallery {
+    display: grid;
+    gap: 22px;
+  }
+
+  .shot {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin: 0;
+    min-width: 0;
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 620px;
+    object-fit: contain;
+    background: #edf1f5;
+  }
+
+  .shot figcaption { padding: 18px 22px 20px; }
+
+  .shot figcaption strong {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+
+  .shot figcaption span {
+    display: block;
+    color: var(--muted);
+    font-size: .92rem;
+  }
+
+  .shot-number {
+    color: var(--accent);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+
+  /* Inputs: első kép 1/3, második kép 2/3 */
+
+  .inputs-gallery {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 12px;
+    width: 100%;
+    align-items: end;
+  }
+
+  .inputs-gallery .shot img {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+  }
+
+  /* Output: első kisebb, második és harmadik egyforma */
+
+  .output-gallery {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr 1.2fr;
+    gap: 8px;
+    width: 100%;
+    align-items: start;
+  }
+
+  .output-gallery .shot img {
+    max-height: none;
+  }
+
+  /* Egyéb elemek */
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+  }
+
+  .tech {
+    background: var(--soft);
+    color: var(--accent-dark);
+    border-radius: 9px;
+    padding: 7px 11px;
+    font-size: .85rem;
+    font-weight: 650;
+  }
+
+  .note {
+    border-left: 3px solid #9bb6cf;
+    padding: 13px 17px;
+    color: var(--muted);
+    background: #f0f5f9;
+    border-radius: 0 12px 12px 0;
+    font-size: .9rem;
+    margin-top: 18px;
+  }
+
+  /* Lábléc */
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 38px;
+    color: var(--muted);
+    font-size: .88rem;
+  }
+
+  /* Tablet és mobil */
+
+  @media (max-width: 720px) {
+    .overview-grid, .two-col { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+
+    .hero {
+      margin-top: 12px;
+      padding: 18px 20px;
+    }
+
+    .inputs-gallery, .output-gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 460px) {
+    .wrap { width: min(100% - 26px, 1080px); }
+    .topbar { padding: 16px 0; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .step { padding: 12px; min-height: 100px; }
+    .panel { padding: 19px; }
+    .shot figcaption { padding: 15px 16px 17px; }
+  }
+</style>
+
+
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="back" href="index.html"><span aria-hidden="true">←</span><span data-en="Back to portfolio" data-hu="Vissza a portfólióhoz">Back to portfolio</span></a>
+      <div class="language" aria-label="Language">
+        <button type="button" class="active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="hu" aria-pressed="false">HU</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow" data-en="Python · Data processing · Excel automation" data-hu="Python · Adatfeldolgozás · Excel-automatizálás">Python · Data processing · Excel automation</p>
+        <h1 data-en="Automated Production &amp; Revenue Reporting" data-hu="Automatizált termelési és bevételi riportkészítés">Automated Production &amp; Revenue Reporting</h1>
+        <p class="hero-copy" data-en="A Python application that combines production records with historical price lists, calculates revenue, and generates structured Excel reports for a selected period." data-hu="Python-alkalmazás, amely összekapcsolja a termelési adatokat a dátum szerint érvényes árlistákkal, kiszámítja a bevételeket, és strukturált Excel-riportokat készít a kiválasztott időszakra.">A Python application that combines production records with historical price lists, calculates revenue, and generates structured Excel reports for a selected period.</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Tkinter</span><span class="chip">OpenPyXL</span><span class="chip">Excel</span>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <p class="kicker" data-en="01 / Overview" data-hu="01 / Áttekintés">01 / Overview</p>
+          <h2 data-en="From separate files to a clear report" data-hu="Különálló fájloktól az átlátható riportig">From separate files to a clear report</h2>
+          <p class="section-intro" data-en="The task was to turn multiple production spreadsheets and a changing price list into consistent revenue information without manually combining and calculating the data." data-hu="A feladat az volt, hogy több termelési Excel-fájlból és egy időben változó árlistából egységes bevételi kimutatás készüljön, a táblázatok kézi összefésülése és számolása nélkül.">The task was to turn multiple production spreadsheets and a changing price list into consistent revenue information without manually combining and calculating the data.</p>
+        </div>
+        <div class="overview-grid">
+          <article class="panel">
+            <h3 data-en="The challenge" data-hu="A feladat">The challenge</h3>
+            <p data-en="Production data is stored in separate site-specific files. Product prices can change over time, so each production record needs to be matched with the price valid on its date. The result should be easy to review by site and by day." data-hu="A termelési adatok külön, telephelyenkénti fájlokban szerepelnek. A termékárak időközben változhatnak, ezért minden termelési rekordhoz az adott napon érvényes árat kell hozzárendelni. Az eredménynek telephely és nap szerint is áttekinthetőnek kell lennie.">Production data is stored in separate site-specific files. Product prices can change over time, so each production record needs to be matched with the price valid on its date. The result should be easy to review by site and by day.</p>
+          </article>
+          <article class="panel">
+            <h3 data-en="The solution" data-hu="A megoldás">The solution</h3>
+            <p data-en="The script reads the source workbooks, filters the selected month, matches products to the latest applicable price, calculates income, and exports several report views into one Excel workbook." data-hu="A program beolvassa a forrásfájlokat, leszűri a kiválasztott hónapot, a termékekhez hozzárendeli az addig érvénybe lépett legfrissebb árat, kiszámítja a bevételt, majd többféle riportnézetet exportál egy Excel-munkafüzetbe.">The script reads the source workbooks, filters the selected month, matches products to the latest applicable price, calculates income, and exports several report views into one Excel workbook.</p>
+          </article>
+        </div>
+        <div class="steps" aria-label="Process">
+          <div class="step"><b>01</b><span data-en="Select reporting period" data-hu="Időszak kiválasztása">Select reporting period</span></div>
+          <div class="step"><b>02</b><span data-en="Read source workbooks" data-hu="Forrásfájlok beolvasása">Read source workbooks</span></div>
+          <div class="step"><b>03</b><span data-en="Match prices &amp; calculate" data-hu="Árak párosítása és számítás">Match prices &amp; calculate</span></div>
+          <div class="step"><b>04</b><span data-en="Generate Excel reports" data-hu="Excel-riportok létrehozása">Generate Excel reports</span></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <p class="kicker" data-en="02 / Inputs" data-hu="02 / Bemeneti adatok">02 / Inputs</p>
+          <h2 data-en="The source files" data-hu="A forrásfájlok">The source files</h2>
+          <p class="section-intro" data-en="The application works with a set of Excel inputs. The examples below show the structure of the files used by the process." data-hu="Az alkalmazás néhány Excel-forrásfájllal dolgozik. Az alábbi példák a feldolgozás során használt fájlok felépítését mutatják.">The application works with a set of Excel inputs. The examples below show the structure of the files used by the process.</p>
+        </div>
+
+        <div class="inputs-gallery">
+          <div class="inputs-left">
+            <figure class="shot">
+
+            <figure class="shot">
+              <img src="img/site_data_example2.png" alt="Example of a site production data spreadsheet" loading="lazy">
+              <figcaption><div class="shot-number">INPUT 01</div><strong data-en="Site production data" data-hu="Telephelyi termelési adatok">Site production data</strong><span data-en="Production dates, products, and quantities provided in separate site files." data-hu="A külön telephelyi fájlokban tárolt termelési dátumok, termékek és mennyiségek.">Production dates, products, and quantities provided in separate site files.</span></figcaption>
+            </figure>
+          </div>
+
+            <figure class="shot">
+              <img src="img/pricelist_example.png" alt="Example of a historical product price list" loading="lazy">
+              <figcaption><div class="shot-number">INPUT 02</div><strong data-en="Historical price list" data-hu="Dátumozott árlista">Historical price list</strong><span data-en="Product prices with effective dates, allowing the script to apply the correct price to each record." data-hu="A termékárak érvényességi dátummal szerepelnek, így a program minden rekordhoz a megfelelő árat tudja rendelni.">Product prices with effective dates, allowing the script to apply the correct price to each record.</span></figcaption>
+            </figure>
+</div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <p class="kicker" data-en="03 / Output" data-hu="03 / Kimenet">03 / Output</p>
+          <h2 data-en="One workbook, multiple report views" data-hu="Egy munkafüzet, többféle riportnézet">One workbook, multiple report views</h2>
+          <p class="section-intro" data-en="The generated workbook presents the processed information at different levels of detail, from a quick site overview to individual site records." data-hu="Az elkészült munkafüzet több részletezettségi szinten mutatja be a feldolgozott adatokat: az összesített telephelyi áttekintéstől az egyes telephelyek részletes rekordjaiig.">The generated workbook presents the processed information at different levels of detail, from a quick site overview to individual site records.</p>
+        </div>
+        <div class="output-gallery">
+          <figure class="shot">
+            <img src="img/report_summary.png" alt="Generated summary report with revenue totals by site" loading="lazy">
+            <figcaption><div class="shot-number">REPORT 01</div><strong data-en="Summary — revenue by site" data-hu="Summary — bevétel telephelyenként">Summary — revenue by site</strong><span data-en="A consolidated view of total revenue for each site in the selected reporting period." data-hu="A kiválasztott időszak teljes bevételének összesítése telephelyenként.">A consolidated view of total revenue for each site in the selected reporting period.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="img/report_daily_breakdown.png" alt="Generated daily revenue breakdown by site" loading="lazy">
+            <figcaption><div class="shot-number">REPORT 02</div><strong data-en="Daily breakdown — date and site" data-hu="Daily Breakdown — dátum és telephely szerint">Daily breakdown — date and site</strong><span data-en="A more detailed view showing how revenue is distributed across dates and sites." data-hu="Részletesebb nézet, amely megmutatja a bevételek alakulását dátum és telephely szerint.">A more detailed view showing how revenue is distributed across dates and sites.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="img/report_site_details.png" alt="Generated detailed report for an individual site" loading="lazy">
+            <figcaption><div class="shot-number">REPORT 03</div><strong data-en="Site details — individual records" data-hu="Site Details — telephelyi részletek">Site details — individual records</strong><span data-en="Separate worksheets provide the detailed production and revenue data for each site, including totals." data-hu="A külön munkalapok telephelyenként mutatják a részletes termelési és bevételi adatokat, összesítő sorral.">Separate worksheets provide the detailed production and revenue data for each site, including totals.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <p class="kicker" data-en="04 / Implementation" data-hu="04 / Megvalósítás">04 / Implementation</p>
+          <h2 data-en="Tools &amp; responsibilities" data-hu="Eszközök és megvalósítás">Tools &amp; responsibilities</h2>
+        </div>
+        <div class="two-col">
+          <article class="panel">
+            <h3 data-en="Technologies" data-hu="Felhasznált technológiák">Technologies</h3>
+            <p data-en="The solution uses Python for the processing logic and Excel as both the source and delivery format." data-hu="A megoldás a feldolgozási logikához Pythont, a bemeneti és kimeneti adatokhoz Excelt használ.">The solution uses Python for the processing logic and Excel as both the source and delivery format.</p>
+            <div class="tech-list"><span class="tech">Python</span><span class="tech">Pandas</span><span class="tech">Tkinter</span><span class="tech">OpenPyXL</span><span class="tech">Excel</span></div>
+          </article>
+          <article class="panel">
+            <h3 data-en="Key functionality" data-hu="Főbb funkciók">Key functionality</h3>
+            <p data-en="File discovery and import, reporting-period filtering, effective-date price matching, revenue calculation, and multi-sheet Excel export." data-hu="Fájlok felkutatása és beolvasása, időszak szerinti szűrés, érvényességi dátum alapján történő árpárosítás, bevételszámítás és több munkalapos Excel-export.">File discovery and import, reporting-period filtering, effective-date price matching, revenue calculation, and multi-sheet Excel export.</p>
+          </article>
+        </div>
+        <p class="note" data-en="Portfolio note: this is an independent demonstration project built around a fictional business scenario. The sample names and data are illustrative." data-hu="Portfólió-megjegyzés: ez egy önálló bemutatóprojekt, fiktív üzleti példára építve. A mintában szereplő nevek és adatok szemléltető jellegűek.">Portfolio note: this is an independent demonstration project built around a fictional business scenario. The sample names and data are illustrative.</p>
+      </section>
+    </main>
+
+    <footer>
+      <a class="back" href="index.html"><span aria-hidden="true">←</span><span data-en="Back to portfolio" data-hu="Vissza a portfólióhoz">Back to portfolio</span></a>
+    </footer>
+  </div>
+ 
+<script>
+  const languageButtons = document.querySelectorAll("[data-lang]");
+  const translatable = document.querySelectorAll("[data-en][data-hu]");
+
+  function setLanguage(language) {
+    localStorage.setItem("preferredLanguage", language);
+
+    document.documentElement.lang = language;
+
+    translatable.forEach((element) => {
+      element.innerHTML = element.dataset[language];
+    });
+
+    languageButtons.forEach((button) => {
+      const active = button.dataset.lang === language;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    document.title = language === "hu"
+      ? "Termelési és bevételi riport | Portfólió"
+      : "Production & Revenue Reporting | Portfolio";
+  }
+
+  languageButtons.forEach((button) => {
+    button.addEventListener("click", () => setLanguage(button.dataset.lang));
+  });
+
+  const savedLanguage = localStorage.getItem("preferredLanguage") || "hu";
+  setLanguage(savedLanguage);
+</script>
+
+</body>
+</html>
